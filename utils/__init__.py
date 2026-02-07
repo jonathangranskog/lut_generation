@@ -17,6 +17,7 @@ from .losses import (
     image_regularization_loss,
     image_smoothness_loss,
     lut_smoothness_loss,
+    tonal_range_diversity_loss,
 )
 from .transforms import apply_lut, identity_lut, postprocess_lut
 
@@ -48,6 +49,7 @@ __all__ = [
     "image_regularization_loss",
     "image_smoothness_loss",
     "lut_smoothness_loss",
+    "tonal_range_diversity_loss",
     # Dataset
     "ImageDataset",
     # Device

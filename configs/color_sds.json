@@ -2,11 +2,12 @@
   "representation": "lut",
   "image_text_loss_type": "sds",
   "loss_weights": {
-    "image_text": 10.0,
+    "image_text": 15.0,
     "image_smoothness": 1.0,
-    "image_regularization": 1.0,
+    "image_regularization": 0.3,
     "black_preservation": 1.0,
-    "repr_smoothness": 1.0
+    "repr_smoothness": 0.5,
+    "tonal_diversity": 0.5
   },
   "representation_args": {
     "size": 16

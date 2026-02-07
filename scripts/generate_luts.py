@@ -64,6 +64,7 @@ def generate_color_prompts(
     film_formats: List[str],
     cities: List[str],
     weather: List[str],
+    color_operations: Optional[List[str]] = None,
 ) -> List[Tuple[str, bool]]:
     """
     Generate color LUT prompts with sensible combinations.
@@ -102,6 +103,15 @@ def generate_color_prompts(
     # Weather + color
     for weather_term, color in itertools.product(weather, colors):
         prompts.append((f"{weather_term} {color}", False))
+
+    # Color operations (standalone — these are already specific enough)
+    if color_operations:
+        for op in color_operations:
+            prompts.append((op, False))
+
+        # Color operation + film stock
+        for film, op in itertools.product(film_formats, color_operations):
+            prompts.append((f"{film} {op}", False))
 
     # Standalone terms
     for color in colors:
@@ -461,6 +471,13 @@ def main(
     directors = load_references(prompts_dir / "directors.txt")
     directors_bw = load_references(prompts_dir / "directors_bw.txt")
 
+    color_operations_file = prompts_dir / "color_operations.txt"
+    color_operations = (
+        load_references(color_operations_file)
+        if color_operations_file.exists()
+        else []
+    )
+
     print("\nLoaded references:")
     print(f"  Colors: {len(colors)}")
     print(f"  Emotions: {len(emotions)}")
@@ -472,13 +489,14 @@ def main(
     print(f"  Movies (B&W): {len(movies_bw)}")
     print(f"  Directors (color): {len(directors)}")
     print(f"  Directors (B&W): {len(directors_bw)}")
+    print(f"  Color operations: {len(color_operations)}")
 
     # Generate prompts based on mode
     all_prompts = []
 
     if not bw_only and not standalone_only:
         color_prompts = generate_color_prompts(
-            colors, emotions, film_formats, cities, weather
+            colors, emotions, film_formats, cities, weather, color_operations
         )
         print(f"\nGenerated {len(color_prompts)} color combination prompts")
         all_prompts.extend(color_prompts)

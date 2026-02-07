@@ -264,7 +264,7 @@ class TestDefaultConfigs:
         assert config.representation == "lut"
         assert config.image_text_loss_type == "sds"
         assert config.batch_size == 1
-        assert config.loss_weights.image_text == 10.0
+        assert config.loss_weights.image_text == 15.0
 
     def test_color_gemma3_12b_config(self, configs_dir):
         """Test color_gemma3_12b.json config."""
