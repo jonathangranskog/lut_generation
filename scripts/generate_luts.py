@@ -64,6 +64,7 @@ def generate_color_prompts(
     film_formats: List[str],
     cities: List[str],
     weather: List[str],
+    color_operations: Optional[List[str]] = None,
 ) -> List[Tuple[str, bool]]:
     """
     Generate color LUT prompts with sensible combinations.
@@ -102,6 +103,15 @@ def generate_color_prompts(
     # Weather + color
     for weather_term, color in itertools.product(weather, colors):
         prompts.append((f"{weather_term} {color}", False))
+
+    # Color operations (standalone — these are already specific enough)
+    if color_operations:
+        for op in color_operations:
+            prompts.append((op, False))
+
+        # Color operation + film stock
+        for film, op in itertools.product(film_formats, color_operations):
+            prompts.append((f"{film} {op}", False))
 
     # Standalone terms
     for color in colors:
@@ -378,6 +388,10 @@ def main(
         bool,
         typer.Option(help="Only generate standalone LUTs (movies and directors)"),
     ] = False,
+    color_ops_only: Annotated[
+        bool,
+        typer.Option(help="Only generate color operation LUTs (split toning, cross-processing, etc.)"),
+    ] = False,
     steps: Annotated[
         Optional[str],
         typer.Option(
@@ -415,6 +429,9 @@ def main(
 
       # Use a different config
       python scripts/generate_luts.py --image-folder images/ --sample 10 --config configs/color_sds.json
+
+      # Generate only color operation prompts (split toning, cross-processing, etc.)
+      python scripts/generate_luts.py --image-folder images/ --color-ops-only
     """
     if seed:
         random.seed(seed)
@@ -461,6 +478,13 @@ def main(
     directors = load_references(prompts_dir / "directors.txt")
     directors_bw = load_references(prompts_dir / "directors_bw.txt")
 
+    color_operations_file = prompts_dir / "color_operations.txt"
+    color_operations = (
+        load_references(color_operations_file)
+        if color_operations_file.exists()
+        else []
+    )
+
     print("\nLoaded references:")
     print(f"  Colors: {len(colors)}")
     print(f"  Emotions: {len(emotions)}")
@@ -472,28 +496,37 @@ def main(
     print(f"  Movies (B&W): {len(movies_bw)}")
     print(f"  Directors (color): {len(directors)}")
     print(f"  Directors (B&W): {len(directors_bw)}")
+    print(f"  Color operations: {len(color_operations)}")
 
     # Generate prompts based on mode
     all_prompts = []
 
-    if not bw_only and not standalone_only:
-        color_prompts = generate_color_prompts(
-            colors, emotions, film_formats, cities, weather
-        )
-        print(f"\nGenerated {len(color_prompts)} color combination prompts")
-        all_prompts.extend(color_prompts)
+    if color_ops_only:
+        if not color_operations:
+            print("ERROR: No color operations found in color_operations.txt")
+            raise typer.Exit(1)
+        for op in color_operations:
+            all_prompts.append((op, False))
+        print(f"\nGenerated {len(all_prompts)} color operation prompts")
+    else:
+        if not bw_only and not standalone_only:
+            color_prompts = generate_color_prompts(
+                colors, emotions, film_formats, cities, weather, color_operations
+            )
+            print(f"\nGenerated {len(color_prompts)} color combination prompts")
+            all_prompts.extend(color_prompts)
 
-    if not color_only and not standalone_only:
-        bw_prompts = generate_bw_prompts(emotions, film_formats_bw, cities, weather)
-        print(f"Generated {len(bw_prompts)} B&W prompts")
-        all_prompts.extend(bw_prompts)
+        if not color_only and not standalone_only:
+            bw_prompts = generate_bw_prompts(emotions, film_formats_bw, cities, weather)
+            print(f"Generated {len(bw_prompts)} B&W prompts")
+            all_prompts.extend(bw_prompts)
 
-    if not color_only and not bw_only:
-        standalone_prompts = generate_standalone_prompts(
-            movies, directors, movies_bw, directors_bw
-        )
-        print(f"Generated {len(standalone_prompts)} standalone prompts")
-        all_prompts.extend(standalone_prompts)
+        if not color_only and not bw_only:
+            standalone_prompts = generate_standalone_prompts(
+                movies, directors, movies_bw, directors_bw
+            )
+            print(f"Generated {len(standalone_prompts)} standalone prompts")
+            all_prompts.extend(standalone_prompts)
 
     # Sample if requested, respecting B&W percentage
     if sample and sample < len(all_prompts):

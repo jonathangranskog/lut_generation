@@ -85,6 +85,7 @@ def format_loss_log(
     image_regularization: float,
     black_preservation: float,
     repr_smoothness: float,
+    tonal_diversity: float = 0.0,
 ) -> str:
     """Format a detailed loss log message."""
     log_msg = f"Step {step}: Loss = {total_loss.item():.4f} (Primary: {(image_text_weight * loss_components['primary']).item():.4f}"
@@ -106,6 +107,9 @@ def format_loss_log(
 
     if repr_smoothness > 0 and "repr_smooth" in loss_components:
         log_msg += f", Repr Smooth: {(repr_smoothness * loss_components['repr_smooth']).item():.4f}"
+
+    if tonal_diversity > 0 and "tonal_div" in loss_components:
+        log_msg += f", Tonal Div: {(tonal_diversity * loss_components['tonal_div']).item():.4f}"
 
     log_msg += ")"
     return log_msg
@@ -191,6 +195,7 @@ def optimize(
     image_regularization = cfg.loss_weights.image_regularization
     black_preservation = cfg.loss_weights.black_preservation
     repr_smoothness = cfg.loss_weights.repr_smoothness
+    tonal_diversity = cfg.loss_weights.tonal_diversity
 
     # Select device (MPS doesn't support grid_sampler_3d_backward)
     device = get_device(allow_mps=False)
@@ -285,6 +290,7 @@ def optimize(
                 image_regularization,
                 black_preservation,
                 repr_smoothness,
+                tonal_diversity,
             )
 
             # Optimize
@@ -325,6 +331,7 @@ def optimize(
                     image_regularization,
                     black_preservation,
                     repr_smoothness,
+                    tonal_diversity,
                 )
                 logger.info(log_msg)
             elif pbar is not None:

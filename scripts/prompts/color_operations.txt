@@ -1,0 +1,169 @@
+# Specific Color Grading Operations
+# These prompts describe concrete tonal and color transformations
+# rather than abstract moods, to increase LUT diversity.
+
+# Split Toning - Shadow/Highlight Color Separation
+teal shadows with orange highlights
+cool blue shadows with warm golden highlights
+green shadows with magenta highlights
+purple shadows with yellow highlights
+blue shadows with amber highlights
+cyan shadows with warm red highlights
+cold blue shadows with peach highlights
+deep blue shadows with golden highlights
+violet shadows with warm orange highlights
+green-tinted shadows with pink highlights
+
+# Cross Processing
+cross-processed with green shadows and magenta highlights
+cross-processed warm color shift
+cross-processed cool color shift
+cross-processed saturated with shifted hues
+cross-processed vintage slide film
+
+# Tone Curve Operations
+crushed blacks with bright highlights
+lifted blacks with faded highlights
+s-curve high contrast with deep blacks
+low contrast with compressed midtones
+high contrast with clipped shadows
+lifted shadows with rolled-off highlights
+deep crushed blacks
+extremely faded with lifted blacks
+
+# Channel-Specific Manipulations
+boosted red channel in shadows
+shifted blues toward cyan
+shifted reds toward orange
+desaturated greens with saturated blues
+warm red push in highlights
+cool blue push in shadows
+shifted yellows toward green
+magenta shift in midtones
+orange and teal color contrast
+shifted skin tones warmer
+pushed greens toward teal
+boosted blue channel in highlights
+red and cyan complementary shift
+
+# Bleach Bypass and Desaturation Variants
+bleach bypass with desaturated highlights
+partial bleach bypass with warm undertone
+bleach bypass with retained skin tones
+selective desaturation with vivid blues
+selective desaturation with vivid reds
+desaturated midtones with saturated shadows
+
+# Film Color Science Operations
+Kodak Vision3 with warm shadows
+Fujifilm Eterna with cool highlights
+tungsten white balance on daylight film
+daylight film under fluorescent light
+expired film with color shifts
+push-processed with increased grain and contrast
+pull-processed with reduced contrast
+color negative with orange mask
+
+# Specific Photographic Looks
+golden hour with deep warm shadows
+overcast flat light with blue undertones
+sodium vapor street light orange cast
+neon light with magenta and cyan
+candlelight warm tungsten
+moonlight cold blue cast
+underwater blue-green cast
+infrared with swapped channels
+
+# Tonal Range Specific
+bright airy highlights with rich shadows
+dark moody shadows with clean highlights
+heavy shadow detail with blown highlights
+milky lifted shadows
+dense rich blacks with clean midtones
+compressed highlights with open shadows
+bright pastel highlights with deep shadows
+
+# Saturation and Hue Operations
+hypersaturated primary colors
+selectively desaturated earth tones
+vibrant complementary color contrast
+monochromatic blue with desaturated warmth
+shifted warm colors cooler
+shifted cool colors warmer
+high saturation in shadows low saturation in highlights
+low saturation in shadows high saturation in highlights
+
+# Midtone Color Manipulation
+warm midtones with neutral shadows and highlights
+green midtone push with clean shadows
+magenta midtones with neutral blacks
+midtones shifted toward amber
+cool steel blue midtones
+rose-tinted midtones with warm highlights
+olive green midtones with warm shadows
+lavender midtones with golden highlights
+
+# Color Temperature and White Balance
+extreme warm color temperature 3200K tungsten
+cool daylight color temperature 6500K
+mixed warm and cool color temperature
+heavy blue cooling with preserved skin tones
+strong amber warming across all tones
+green fluorescent color cast
+mixed sodium and mercury vapor lighting
+
+# Decade-Specific Color Science
+1970s Kodachrome warm saturated colors
+1980s neon pastel color palette
+1990s muted desaturated grunge tones
+2000s teal and orange digital color grading
+1960s Technicolor saturated primaries
+faded Polaroid instant film colors
+1950s three-strip Technicolor vivid dyes
+
+# Chemical Process Emulation
+C-41 color negative with warm base
+E-6 slide film vivid saturated transparency
+cyanotype blue monochrome print
+sepia-toned warm brown monochrome
+selenium-toned cool purple monochrome
+two-bath bleach bypass silver retention
+color reversal with shifted dye layers
+chromogenic black and white with subtle color cast
+
+# Duo-Tone and Tri-Tone
+duotone midnight blue and cream
+duotone deep brown and gold
+duotone forest green and pale yellow
+tritone blue shadows cream midtones warm highlights
+tritone teal shadows gray midtones peach highlights
+tritone purple shadows neutral midtones amber highlights
+duotone dark cyan and soft coral
+
+# Color Isolation and Suppression
+everything desaturated except blues
+everything desaturated except reds and oranges
+suppressed greens with boosted warm tones
+muted blues with vivid warm tones
+desaturated cool tones with vivid warm tones
+desaturated warm tones with vivid cool tones
+only skin tones remain saturated
+
+# Dynamic Range and Contrast Operations
+HDR tone mapped with saturated color
+compressed dynamic range with flat midtones
+expanded dynamic range with deep blacks and bright whites
+high key bright exposure with pastel colors
+low key dark exposure with rich saturated shadows
+day for night blue-shifted underexposure
+harsh midday contrast with clipped shadows
+
+# Specific Cinematic Color Grading Techniques
+orange and teal blockbuster color grade
+tobacco filter warm brown vintage
+Matrix green tint digital color grade
+noir high contrast with blue steel highlights
+science fiction cold blue sterile look
+horror film desaturated with sickly green
+romantic comedy warm soft pastel glow
+war film desaturated earth tones with muted greens

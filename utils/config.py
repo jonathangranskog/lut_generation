@@ -18,6 +18,7 @@ class LossWeights:
     image_regularization: float = 1.0
     black_preservation: float = 1.0
     repr_smoothness: float = 1.0
+    tonal_diversity: float = 0.0
 
     @classmethod
     def from_dict(cls, data: dict) -> "LossWeights":
